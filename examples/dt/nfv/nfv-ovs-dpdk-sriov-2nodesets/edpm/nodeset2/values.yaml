@@ -194,7 +194,7 @@ data:
       - run-os
       - install-certs
       - ovn
-      - neutron-metadata
+      - neutron-ovn
       - neutron-sriov
       - libvirt
       - nova-custom-ovsdpdksriov-2

@@ -13,7 +13,7 @@ data:
     - install-certs
     - ceph-client
     - ovn
-    - neutron-metadata
+    - neutron-ovn
     - neutron-sriov
     - libvirt
     - nova-custom-ovsdpdksriov-ceph

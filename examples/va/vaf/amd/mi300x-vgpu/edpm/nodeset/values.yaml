@@ -199,7 +199,6 @@ data:
       - ovn
       - neutron-ovn
       - nova
-      - neutron-metadata
       - telemetry
 
   nova:

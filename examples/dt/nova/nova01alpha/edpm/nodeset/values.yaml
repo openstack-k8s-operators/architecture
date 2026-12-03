@@ -130,7 +130,6 @@ data:
       - neutron-ovn
       - nova-custom-sriov-2
       - neutron-sriov
-      - neutron-metadata
       - install-nvidia-mdev
   nova:
     compute:

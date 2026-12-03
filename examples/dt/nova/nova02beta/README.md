@@ -132,7 +132,6 @@ spec:
     - neutron-ovn
     - nova-custom-sriov
     - neutron-sriov
-    - neutron-metadata
     - install-nvidia-mdev
 ---
 apiVersion: dataplane.openstack.org/v1beta1
@@ -157,7 +156,6 @@ spec:
     - neutron-ovn
     - nova-custom-sriov
     - neutron-sriov
-    - neutron-metadata
     - install-nvidia-sriov
 
 ```

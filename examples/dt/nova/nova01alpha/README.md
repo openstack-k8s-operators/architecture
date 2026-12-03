@@ -127,7 +127,6 @@ spec:
     - neutron-ovn
     - nova-custom-sriov
     - neutron-sriov
-    - neutron-metadata
     - install-nvidia-mdev
 
 ```

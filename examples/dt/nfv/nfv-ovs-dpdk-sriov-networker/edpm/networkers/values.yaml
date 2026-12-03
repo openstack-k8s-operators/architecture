@@ -129,4 +129,4 @@ data:
       - run-os
       - install-certs
       - ovn
-      - neutron-metadata
+      - neutron-ovn

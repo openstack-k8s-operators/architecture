@@ -164,7 +164,6 @@ data:
       - ovn
       - neutron-ovn
       - nova-custom-gpu
-      - neutron-metadata
       - telemetry
   nova:
     # Mapped in va/nvidia-vfio-passthrough/edpm/nodeset/kustomization.yaml to cpu-pinning-nova ConfigMap

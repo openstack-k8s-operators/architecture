@@ -188,7 +188,6 @@ data:
       - ovn
       - neutron-ovn
       - nova-custom-gpu
-      - neutron-metadata
       - telemetry
   nova:
     compute:
