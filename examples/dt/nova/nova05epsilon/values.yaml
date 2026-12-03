@@ -27,7 +27,7 @@ data:
             - install-certs
             - ceph-client
             - ovn
-            - neutron-metadata
+            - neutron-ovn
             - libvirt
             - nova-custom-gpu-ceph
             - telemetry
@@ -61,12 +61,12 @@ data:
                   name: nova-cell1-compute-config
             - secretRef:
                   name: nova-migration-ssh-key
-    neutron-metadata:
+    neutron-ovn:
         customDataplaneService:
-            name: neutron-metadata
+            name: neutron-ovn
         dataSources:
             - secretRef:
-                  name: neutron-ovn-metadata-agent-neutron-config
+                  name: neutron-ovn-agent-neutron-config
             - secretRef:
                   name: nova-cell1-metadata-neutron-config
 kind: ConfigMap
