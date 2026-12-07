@@ -31,11 +31,6 @@ data:
       ansibleUser: cloud-admin
       ansiblePort: 22
       ansibleVars:
-        # CHANGEME -- see https://access.redhat.com/solutions/253273
-        # edpm_bootstrap_command: |
-        #       subscription-manager register --username <subscription_manager_username> \
-        #         --password <subscription_manager_password>
-        #       podman login -u <registry_username> -p <registry_password> registry.redhat.io
         timesync_ntp_servers:
           - hostname: pool.ntp.org
         # CPU pinning settings
@@ -56,7 +51,7 @@ data:
           - dpdkdata1:br-dpdk1
         # edpm_network_config
         # These vars are edpm_network_config role vars
-        edpm_network_config_hide_sensitive_logs: false
+        edpm_network_config_hide_sensitive_logs: false   # CHANGEME: set to true or remove for production deployments
         edpm_network_config_os_net_config_mappings:
           # Need to provide nic mapping based on system uuid or system product name
           # here used systetm uuid

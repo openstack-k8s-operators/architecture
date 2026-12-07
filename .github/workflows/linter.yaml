@@ -10,17 +10,20 @@ on:  # yamllint disable-line rule:truthy
       - "**.yml"
       - test-kustomizations.sh
 
+permissions:
+  contents: read
+
 jobs:
   yaml-lint:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       - name: Setup python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
-          python-version: '3.10'
+          python-version: '3.15'
 
       - name: Install yaml-lint
         run: pip install yamllint
@@ -32,10 +35,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       - name: Get Kustomize
-        uses: imranismail/setup-kustomize@v2
+        uses: imranismail/setup-kustomize@53f941b41dca13ed61874bbc6b4b6e1562877530  # v3
 
       - name: Run test-kustomization script
         run: |
@@ -46,12 +49,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       - name: Setup python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
-          python-version: '3.10'
+          python-version: '3.15'
 
       - name: Install yaml
         run: pip install pyyaml
@@ -61,3 +64,21 @@ jobs:
           sha256sum zuul.d/* > checksum;
           ./create-zuul-jobs.py;
           sha256sum -c checksum || (git diff && exit 1) && exit 0;
+
+  check-bmc-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - name: Check for hardcoded BMC credentials
+        run: |
+          if grep -r "password=password" --include="bmc-secret.env" .; then
+            echo "ERROR: Found hardcoded 'password=password' in bmc-secret.env file(s)"
+            exit 1
+          fi
+          if grep -r "username=admin" --include="bmc-secret.env" .; then
+            echo "ERROR: Found hardcoded 'username=admin' in bmc-secret.env file(s)"
+            exit 1
+          fi
+          echo "BMC credentials check passed"

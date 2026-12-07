@@ -24,10 +24,6 @@ spec:
       apiTimeout: 600
       cinderAPI:
         replicas: 3
-      customServiceConfig: |
-        # Debug logs by default, jobs can override as needed.
-        [DEFAULT]
-        debug = true
       cinderBackup:
         networkAttachments:
           - storage
@@ -40,9 +36,6 @@ spec:
   designate:
     enabled: false
     template:
-      customServiceConfig: |
-        [DEFAULT]
-        debug = true
       designateAPI:
         replicas: 3
       designateBackendbind9:
@@ -172,8 +165,6 @@ spec:
       route: {}
     template:
       databaseInstance: openstack
-      networkAttachments:
-        - internalapi
       secret: osp-secret
       replicas: 3
   nova:

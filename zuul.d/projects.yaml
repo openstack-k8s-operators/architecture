@@ -5,7 +5,9 @@
       - rhoso-architecture-validate-bgp-l3-xl
       - rhoso-architecture-validate-bgp-l3-xl-adoption
       - rhoso-architecture-validate-bgp_dt01
+      - rhoso-architecture-validate-bgp_dt02
       - rhoso-architecture-validate-bgp_dt04_ipv6
+      - rhoso-architecture-validate-bgp_dt05
       - rhoso-architecture-validate-bmo01
       - rhoso-architecture-validate-dcn
       - rhoso-architecture-validate-dt-sharded
@@ -13,6 +15,7 @@
       - rhoso-architecture-validate-hci
       - rhoso-architecture-validate-hci-adoption
       - rhoso-architecture-validate-hci-ironic
+      - rhoso-architecture-validate-hci-public-lb
       - rhoso-architecture-validate-multi-namespace
       - rhoso-architecture-validate-multi-namespace-skmo
       - rhoso-architecture-validate-nfv-ovs-dpdk-sriov-adoption

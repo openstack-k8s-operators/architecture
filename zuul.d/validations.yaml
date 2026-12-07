@@ -46,6 +46,24 @@
       cifmw_architecture_scenario: bgp_dt01
 - job:
     files:
+    - automation/mocks/bgp_dt02.yaml
+    - examples/dt/bgp_dt02/control-plane
+    - examples/dt/bgp_dt02/control-plane/networking
+    - examples/dt/bgp_dt02/control-plane/networking/nncp
+    - examples/dt/bgp_dt02/edpm/computes/r0
+    - examples/dt/bgp_dt02/edpm/computes/r1
+    - examples/dt/bgp_dt02/edpm/computes/r2
+    - examples/dt/bgp_dt02/edpm/deployment
+    - examples/dt/bgp_dt02/edpm/networkers/r0
+    - examples/dt/bgp_dt02/edpm/networkers/r1
+    - examples/dt/bgp_dt02/edpm/networkers/r2
+    - lib
+    name: rhoso-architecture-validate-bgp_dt02
+    parent: rhoso-architecture-base-job
+    vars:
+      cifmw_architecture_scenario: bgp_dt02
+- job:
+    files:
     - automation/mocks/bgp_dt04_ipv6.yaml
     - examples/dt/bgp_dt04_ipv6/control-plane
     - examples/dt/bgp_dt04_ipv6/control-plane/networking
@@ -62,6 +80,24 @@
     parent: rhoso-architecture-base-job
     vars:
       cifmw_architecture_scenario: bgp_dt04_ipv6
+- job:
+    files:
+    - automation/mocks/bgp_dt05.yaml
+    - examples/dt/bgp_dt05/control-plane
+    - examples/dt/bgp_dt05/control-plane/networking
+    - examples/dt/bgp_dt05/control-plane/networking/nncp
+    - examples/dt/bgp_dt05/edpm/computes/r0
+    - examples/dt/bgp_dt05/edpm/computes/r1
+    - examples/dt/bgp_dt05/edpm/computes/r2
+    - examples/dt/bgp_dt05/edpm/deployment
+    - examples/dt/bgp_dt05/edpm/networkers/r0
+    - examples/dt/bgp_dt05/edpm/networkers/r1
+    - examples/dt/bgp_dt05/edpm/networkers/r2
+    - lib
+    name: rhoso-architecture-validate-bgp_dt05
+    parent: rhoso-architecture-base-job
+    vars:
+      cifmw_architecture_scenario: bgp_dt05
 - job:
     files:
     - automation/mocks/bmo01.yaml
@@ -164,6 +200,28 @@
     parent: rhoso-architecture-base-job
     vars:
       cifmw_architecture_scenario: hci-ironic
+- job:
+    files:
+    - automation/net-env/hci-public-lb.yaml
+    - examples/va/hci-public-lb/control-plane
+    - examples/va/hci-public-lb/edpm-post-ceph
+    - examples/va/hci-public-lb/networking
+    - examples/va/hci-public-lb/networking/nncp
+    - examples/va/hci-public-lb/overlay
+    - examples/va/hci/control-plane
+    - examples/va/hci/deployment
+    - examples/va/hci/edpm-pre-ceph/deployment
+    - examples/va/hci/edpm-pre-ceph/nodeset
+    - examples/va/hci/kustomization.yaml
+    - examples/va/hci/service-values.yaml
+    - examples/va/hci/values.yaml
+    - lib
+    - va/hci-public-lb
+    name: rhoso-architecture-validate-hci-public-lb
+    parent: rhoso-architecture-base-job
+    vars:
+      cifmw_architecture_scenario: hci-public-lb
+      cifmw_networking_env_def_file: automation/net-env/hci-public-lb.yaml
 - job:
     files:
     - automation/net-env/multi-namespace.yaml
