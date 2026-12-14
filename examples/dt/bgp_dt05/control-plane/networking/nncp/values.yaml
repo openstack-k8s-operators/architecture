@@ -465,15 +465,11 @@ data:
             - destination: 192.168.124.0/24
               next-hop-address: 192.168.125.1
               next-hop-interface: enp7s0
-            # routes to octavia mgmt network
+            # octavia mgmt network reached via the VLAN-23 provider gateway on the
+            # Networker nodes (OVN router), not via BGP
             - destination: 172.24.0.0/16
-              next-hop-address: 100.64.0.9
-              next-hop-interface: enp8s0
-              weight: 200
-            - destination: 172.24.0.0/16
-              next-hop-address: 100.65.0.9
-              next-hop-interface: enp9s0
-              weight: 200
+              next-hop-address: 172.23.0.1
+              next-hop-interface: octavia
       node4:
         bgpnet0:
           bgp_peer: 100.64.1.9
@@ -501,15 +497,11 @@ data:
             - destination: 192.168.124.0/24
               next-hop-address: 192.168.125.1
               next-hop-interface: enp7s0
-            # routes to octavia mgmt network
+            # octavia mgmt network reached via the VLAN-23 provider gateway on the
+            # Networker nodes (OVN router), not via BGP
             - destination: 172.24.0.0/16
-              next-hop-address: 100.64.1.9
-              next-hop-interface: enp8s0
-              weight: 200
-            - destination: 172.24.0.0/16
-              next-hop-address: 100.65.1.9
-              next-hop-interface: enp9s0
-              weight: 200
+              next-hop-address: 172.23.0.1
+              next-hop-interface: octavia
       node5:
         bgpnet0:
           bgp_peer: 100.64.2.9
@@ -537,15 +529,11 @@ data:
             - destination: 192.168.124.0/24
               next-hop-address: 192.168.125.1
               next-hop-interface: enp7s0
-            # routes to octavia mgmt network
+            # octavia mgmt network reached via the VLAN-23 provider gateway on the
+            # Networker nodes (OVN router), not via BGP
             - destination: 172.24.0.0/16
-              next-hop-address: 100.64.2.9
-              next-hop-interface: enp8s0
-              weight: 200
-            - destination: 172.24.0.0/16
-              next-hop-address: 100.65.2.9
-              next-hop-interface: enp9s0
-              weight: 200
+              next-hop-address: 172.23.0.1
+              next-hop-interface: octavia
       node6:
         bgpnet0:
           bgp_peer: 100.64.10.1
