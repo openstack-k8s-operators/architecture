@@ -1,6 +1,9 @@
 ---
 vas:
   bgp_dt01:
+    # Inputs the stage paths build on but do not cover.
+    trigger_files:
+      - dt/bgp
     stages:
       - pre_stage_run:
           - name: 01 Apply taint on worker-3
