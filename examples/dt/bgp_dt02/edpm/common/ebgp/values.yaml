@@ -1,0 +1,20 @@
+# local-config: referenced, but not emitted by kustomize
+#
+# eBGP settings of the bgp_dt02 r1 and r2 racks (compute and networker):
+# their nodes use a different ASN than the rest of the fabric.
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: edpm-nodeset-values
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  nodeset:
+    ansible:
+      ansibleVars:
+        edpm_frr_bgp_asn: 64899
+        edpm_frr_bgp_graceful_shutdown: false
+        edpm_ovn_bgp_agent_bgp_as: 64899
+        edpm_frr_bgp_uplinks_scope: external
+        edpm_frr_bgp_neighbor_ttl_security_hops: 0
