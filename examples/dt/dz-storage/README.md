@@ -71,6 +71,13 @@ In this example there is a storage array in each availability zone and a manila-
 
 It is also possible for the storage array in each zone to be accessible by  worker nodes in remote zones. For example, access could be granted to a share which is hosted in AZ1 to Nova instances which are hosted in AZ2. It’s possible that network latency between availability zones might affect storage performance. It’s up to the administrator to grant access to shares to ensure only local access or allow remote access.
 
+## Repository layout
+
+Everything you are expected to edit for this DT (the `*values.yaml` files)
+lives in this directory. The kustomize logic shared by all the BGP DTs lives
+in [dt/bgp](../../../dt/bgp/README.md), which describes the Components this
+DT uses and how the EDPM values are layered.
+
 ## Stages
 
 All stages must be executed in the order listed below. Everything is required unless otherwise indicated.

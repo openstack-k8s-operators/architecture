@@ -35,6 +35,7 @@ nav:
 
   - Deployed Topologies:
       - Unified Jobs: https://github.com/openstack-k8s-operators/architecture/tree/main/dt
+      - BGP: https://github.com/openstack-k8s-operators/architecture/blob/main/dt/bgp/README.md
   - FAQ:
       - Creating Smaller CRs: faq/cr_by_components.md
   - Contributing:
