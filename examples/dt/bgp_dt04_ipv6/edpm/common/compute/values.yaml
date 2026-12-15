@@ -1,0 +1,115 @@
+# yamllint disable rule:line-length
+# local-config: referenced, but not emitted by kustomize
+#
+# EDPM nodeset values shared by all bgp_dt04_ipv6 compute racks; the networker
+# racks build on them through ../networker. The network config template
+# routes to the other racks, so each rack gets its own from
+# ../network-config-rN. Rack-specific values (the node inventory) live in
+# edpm/{computes,networkers}/rN/values/values.yaml and take precedence
+# over these.
+#
+# Never add "nodes" here: CI replaces the nodes of every rack and they
+# would be merged with any nodes defined in this file.
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: edpm-nodeset-values
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  ssh_keys:
+    # Authorized keys that will have access to the dataplane computes via SSH
+    authorized: CHANGEME
+    # The private key that will have access to the dataplane computes via SSH
+    private: CHANGEME2
+    # The public key that will have access to the dataplane computes via SSH
+    public: CHANGEME3
+  nodeset:
+    ansible:
+      ansibleUser: cloud-admin
+      ansiblePort: 22
+      ansibleVars:
+        edpm_ovn_encap_ip: "{{ bgpmainnet_ip }}"
+        edpm_frr_bgp_ipv4_src_network: bgpmainnet
+        edpm_frr_bgp_ipv6_src_network: bgpmainnetv6
+        edpm_frr_bgp_neighbor_password: f00barZ
+        edpm_frr_ovn_vrf_learn: ovnvrf10
+        edpm_frr_ovn_vrf_advertise: ovnvrf42
+        bgp_bridges:
+          - br-bgp-0
+          - br-bgp-1
+        edpm_neutron_ovn_agent_bgp_peer_bridges: "{{ bgp_bridges | join(',') }}"
+        edpm_neutron_ovn_agent_agent_extensions: "metadata,ovn-bgp"
+        timesync_ntp_servers:
+          - hostname: pool.ntp.org
+        # conntrack is necessary for some tobiko tests
+        edpm_bootstrap_command: |
+          dnf -y install conntrack-tools
+        edpm_network_config_hide_sensitive_logs: false
+        edpm_sshd_allowed_ranges:
+          - '2620:cf:cf:aaad::0/64'
+        edpm_sshd_configure_firewall: true
+        gather_facts: false
+        neutron_physical_bridge_name: br-ex
+    networks:
+      - defaultRoute: true
+        name: CtlPlane
+        subnetName: subnet1
+      - name: BgpNet0
+        subnetName: subnet0
+      - name: BgpNet1
+        subnetName: subnet0
+      - name: BgpNet0ipv4
+        subnetName: subnet0
+      - name: BgpNet1ipv4
+        subnetName: subnet0
+      - name: BgpMainNet
+        subnetName: subnet0
+      - name: BgpMainNetV6
+        subnetName: subnet0
+      - name: BgpNet0
+        subnetName: subnet1
+      - name: BgpNet1
+        subnetName: subnet1
+      - name: BgpNet0ipv4
+        subnetName: subnet1
+      - name: BgpNet1ipv4
+        subnetName: subnet1
+      - name: BgpMainNet
+        subnetName: subnet1
+      - name: BgpMainNetV6
+        subnetName: subnet1
+      - name: BgpNet0
+        subnetName: subnet2
+      - name: BgpNet1
+        subnetName: subnet2
+      - name: BgpNet0ipv4
+        subnetName: subnet2
+      - name: BgpNet1ipv4
+        subnetName: subnet2
+      - name: BgpMainNet
+        subnetName: subnet2
+      - name: BgpMainNetV6
+        subnetName: subnet2
+    services:
+      - bootstrap
+      - download-cache
+      - install-os
+      - configure-os
+      - configure-network
+      - bgp-route-metric
+      - frr
+      - validate-network
+      - run-os
+      - reboot-os
+      - install-certs
+      - ovn
+      - neutron-ovn
+      - libvirt
+      - nova
+  nova:
+    migration:
+      ssh_keys:
+        private: CHANGEME4
+        public: CHANGEME5

@@ -16,21 +16,40 @@ Change to the bgp_dt04_ipv6/ directory
 ```
 cd architecture/examples/dt/bgp_dt04_ipv6/
 ```
+The EDPM nodeset values are layered, and each rack's nodeset is built from
+the merge of:
+1. [edpm/common/compute/values.yaml](edpm/common/compute/values.yaml): values
+   shared by every rack (SSH keys, ansible variables, networks and compute
+   services).
+2. [edpm/common/networker/values.yaml](edpm/common/networker/values.yaml)
+   (networker racks only): what networkers change on top of the compute values.
+3. `edpm/common/network-config-rN/values.yaml`: the network configuration
+   template of rack N (compute and networker). It differs between racks only
+   in the routes to the other racks.
+4. `edpm/{computes,networkers}/rN/values/values.yaml`: rack-specific values,
+   i.e. the node inventory. These take precedence over the shared values.
+
+Edit the shared values to suit your environment:
+```
+vi edpm/common/compute/values.yaml
+vi edpm/common/networker/values.yaml
+vi edpm/common/network-config-r0/values.yaml
+```
 Edit the networker values.yaml files corresponding to each rack (r0, r1 and r2)
 to suit your environment:
-- [edpm/networkers/r0/values.yaml](edpm/networkers/r0/values.yaml)
-- [edpm/networkers/r1/values.yaml](edpm/networkers/r1/values.yaml)
-- [edpm/networkers/r2/values.yaml](edpm/networkers/r2/values.yaml)
+- [edpm/networkers/r0/values/values.yaml](edpm/networkers/r0/values/values.yaml)
+- [edpm/networkers/r1/values/values.yaml](edpm/networkers/r1/values/values.yaml)
+- [edpm/networkers/r2/values/values.yaml](edpm/networkers/r2/values/values.yaml)
 ```
-vi values.yaml
+vi edpm/networkers/r0/values/values.yaml
 ```
 Edit the compute values.yaml files corresponding to each rack (r0, r1 and r2)
 to suit your environment:
-- [edpm/computes/r0/values.yaml](edpm/computes/r0/values.yaml)
-- [edpm/computes/r1/values.yaml](edpm/computes/r1/values.yaml)
-- [edpm/computes/r2/values.yaml](edpm/computes/r2/values.yaml)
+- [edpm/computes/r0/values/values.yaml](edpm/computes/r0/values/values.yaml)
+- [edpm/computes/r1/values/values.yaml](edpm/computes/r1/values/values.yaml)
+- [edpm/computes/r2/values/values.yaml](edpm/computes/r2/values/values.yaml)
 ```
-vi values.yaml
+vi edpm/computes/r0/values/values.yaml
 ```
 
 ## Create Networker and Compute Nodeset CRs
