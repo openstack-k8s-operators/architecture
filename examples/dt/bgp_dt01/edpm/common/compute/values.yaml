@@ -1,5 +1,13 @@
 # yamllint disable rule:line-length
 # local-config: referenced, but not emitted by kustomize
+#
+# EDPM nodeset values shared by all bgp_dt01 compute racks; the networker
+# racks build on them through ../networker. Rack-specific values (the node
+# inventory) live in edpm/{computes,networkers}/rN/values/values.yaml and
+# take precedence over these.
+#
+# Never add "nodes" here: CI replaces the nodes of every rack and they
+# would be merged with any nodes defined in this file.
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -40,9 +48,6 @@ data:
         edpm_bootstrap_command: |
           dnf -y install conntrack-tools
         edpm_network_config_hide_sensitive_logs: false
-        edpm_network_config_os_net_config_mappings:
-          edpm-r2-networker-0:
-            nic2: 6d:fe:54:3f:8a:02  # CHANGEME
         edpm_network_config_template: |
           ---
           {% set mtu_list = [ctlplane_mtu] %}
@@ -101,7 +106,6 @@ data:
             addresses:
             - ip_netmask: {{ bgpmainnet_ip }}/32
             - ip_netmask: {{ bgpmainnetv6_ip }}/128
-        edpm_enable_chassis_gw: true
         edpm_sshd_allowed_ranges:
           - 192.168.122.0/24
         edpm_sshd_configure_firewall: true
@@ -135,32 +139,6 @@ data:
         subnetName: subnet2
       - name: BgpMainNetV6
         subnetName: subnet2
-    nodes:
-      edpm-r2-networker-0:
-        hostName: edpm-r2-networker-0
-        ansible:
-          ansibleHost: 192.168.124.200
-          ansibleVars:
-            edpm_frr_bgp_peers:
-              - 100.64.2.5
-              - 100.65.2.5
-        networks:
-          - defaultRoute: true
-            fixedIP: 192.168.124.200
-            name: CtlPlane
-            subnetName: subnet1
-          - name: Bgpnet0
-            subnetName: subnet2
-            fixedIP: 100.64.2.6
-          - name: Bgpnet1
-            subnetName: subnet2
-            fixedIP: 100.65.2.6
-          - name: Bgpmainnet
-            subnetName: subnet1
-            fixedIP: 99.99.2.3
-          - name: BgpmainnetV6
-            subnetName: subnet1
-            fixedIP: f00d:f00d:f00d:f00d:f00d:f00d:f00d:0033
     services:
       - bootstrap
       - download-cache
@@ -170,12 +148,13 @@ data:
       - bgp-route-metric
       - frr
       - validate-network
-      - ssh-known-hosts
       - run-os
       - reboot-os
       - install-certs
       - ovn
       - neutron-ovn
+      - libvirt
+      - nova
   nova:
     migration:
       ssh_keys:

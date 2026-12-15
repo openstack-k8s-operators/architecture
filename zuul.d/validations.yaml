@@ -35,6 +35,7 @@
     - examples/dt/bgp_dt01/control-plane
     - examples/dt/bgp_dt01/control-plane/networking
     - examples/dt/bgp_dt01/control-plane/networking/nncp
+    - examples/dt/bgp_dt01/edpm/common
     - examples/dt/bgp_dt01/edpm/computes/r0
     - examples/dt/bgp_dt01/edpm/computes/r1
     - examples/dt/bgp_dt01/edpm/computes/r2
