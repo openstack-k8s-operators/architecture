@@ -1,0 +1,34 @@
+# local-config: referenced, but not emitted by kustomize
+#
+# What the dz-storage networker racks change on top of ../compute.
+#
+# Networkers do not run the metadata agent extension: metadata is served
+# per AZ by the computes (see the neutron-ovn-azN services).
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: edpm-nodeset-values
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  nodeset:
+    ansible:
+      ansibleVars:
+        edpm_neutron_ovn_agent_agent_extensions: "ovn-bgp"
+        edpm_enable_chassis_gw: true
+    services:
+      - bootstrap
+      - download-cache
+      - install-os
+      - configure-os
+      - configure-network
+      - bgp-route-metric
+      - frr
+      - validate-network
+      - ssh-known-hosts
+      - run-os
+      - reboot-os
+      - install-certs
+      - ovn
+      - neutron-ovn

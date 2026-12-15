@@ -159,6 +159,7 @@
     - examples/dt/dz-storage/control-plane
     - examples/dt/dz-storage/control-plane/networking
     - examples/dt/dz-storage/control-plane/networking/nncp
+    - examples/dt/dz-storage/edpm/common
     - examples/dt/dz-storage/edpm/computes/r0
     - examples/dt/dz-storage/edpm/computes/r1
     - examples/dt/dz-storage/edpm/computes/r2

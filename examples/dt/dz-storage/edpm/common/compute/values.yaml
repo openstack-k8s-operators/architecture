@@ -1,5 +1,14 @@
 # yamllint disable rule:line-length
 # local-config: referenced, but not emitted by kustomize
+#
+# EDPM nodeset values shared by all dz-storage compute racks; the networker
+# racks build on them through ../networker. Rack-specific values (the node
+# inventory and, for computes, the per-AZ services list) live in
+# edpm/{computes,networkers}/rN/values/values.yaml and take precedence
+# over these.
+#
+# Never add "nodes" here: CI replaces the nodes of every rack and they
+# would be merged with any nodes defined in this file.
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -46,11 +55,6 @@ data:
         edpm_bootstrap_command: |
           dnf -y install conntrack-tools
         edpm_network_config_hide_sensitive_logs: false
-        edpm_network_config_os_net_config_mappings:
-          edpm-r0-compute-0:
-            nic2: 6a:fe:54:3f:8a:02  # CHANGEME
-          edpm-r0-compute-1:
-            nic2: 6b:fe:54:3f:8a:02  # CHANGEME
         edpm_network_config_template: |
           ---
           {% set mtu_list = [ctlplane_mtu] %}
@@ -137,73 +141,6 @@ data:
         subnetName: subnet2
       - name: BgpMainNetV6
         subnetName: subnet2
-    nodes:
-      edpm-r0-compute-0:
-        hostName: edpm-r0-compute-0
-        ansible:
-          ansibleHost: 192.168.122.100
-          ansibleVars:
-            edpm_frr_bgp_peers:
-              - 100.64.0.1
-              - 100.65.0.1
-        networks:
-          - defaultRoute: true
-            fixedIP: 192.168.122.100
-            name: CtlPlane
-            subnetName: subnet1
-          - name: Bgpnet0
-            subnetName: subnet1
-            fixedIP: 100.64.0.2
-          - name: Bgpnet1
-            subnetName: subnet1
-            fixedIP: 100.65.0.2
-          - name: Bgpmainnet
-            subnetName: subnet1
-            fixedIP: 99.99.0.2
-          - name: BgpmainnetV6
-            subnetName: subnet0
-            fixedIP: f00d:f00d:f00d:f00d:f00d:f00d:f00d:0012
-      edpm-r0-compute-1:
-        hostName: edpm-r0-compute-1
-        ansible:
-          ansibleHost: 192.168.122.101
-          ansibleVars:
-            edpm_frr_bgp_peers:
-              - 100.64.0.5
-              - 100.65.0.5
-        networks:
-          - defaultRoute: true
-            fixedIP: 192.168.122.101
-            name: CtlPlane
-            subnetName: subnet1
-          - name: Bgpnet0
-            subnetName: subnet0
-            fixedIP: 100.64.0.6
-          - name: Bgpnet1
-            subnetName: subnet0
-            fixedIP: 100.65.0.6
-          - name: Bgpmainnet
-            subnetName: subnet0
-            fixedIP: 99.99.0.3
-          - name: BgpmainnetV6
-            subnetName: subnet0
-            fixedIP: f00d:f00d:f00d:f00d:f00d:f00d:f00d:0013
-    services:
-      - bootstrap
-      - download-cache
-      - install-os
-      - configure-os
-      - configure-network
-      - bgp-route-metric
-      - frr
-      - validate-network
-      - run-os
-      - reboot-os
-      - install-certs
-      - ovn
-      - neutron-ovn-az0
-      - libvirt
-      - nova-custom-az0
   nova:
     migration:
       ssh_keys:
