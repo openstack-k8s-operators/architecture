@@ -168,6 +168,7 @@ data:
         "name": "octavia",
         "type": "bridge",
         "bridge": "octbr",
+        "mtu": 9000,
         "ipam": {
           "type": "whereabouts",
           "range": "172.23.0.0/24",
@@ -265,6 +266,7 @@ data:
         "name": "datacentre",
         "type": "bridge",
         "bridge": "ospbr",
+        "mtu": 9000,
         "ipam": {}
       }
 
