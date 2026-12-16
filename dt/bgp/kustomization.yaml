@@ -45,6 +45,13 @@ patches:
         path: /spec/ovn/template/ovnNorthd
         value:
           networkAttachment: internalapi
+  # With BGP, ovnController has to be disabled from OCP nodes
+  - target:
+      kind: OpenStackControlPlane
+      name: controlplane
+    patch: |-
+      - op: remove
+        path: /spec/ovn/template/ovnController
 
 replacements:
   # Control plane customization to use glance with swift
@@ -210,5 +217,18 @@ replacements:
           kind: OpenStackControlPlane
         fieldPaths:
           - spec.octavia.template.octaviaWorker.customServiceConfig
+        options:
+          create: true
+
+  # configure neutron customServiceConfig
+  - source:
+      kind: ConfigMap
+      name: service-values
+      fieldPath: data.neutron.customServiceConfig
+    targets:
+      - select:
+          kind: OpenStackControlPlane
+        fieldPaths:
+          - spec.neutron.template.customServiceConfig
         options:
           create: true

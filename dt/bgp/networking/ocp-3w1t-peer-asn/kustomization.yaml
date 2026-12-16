@@ -1,0 +1,64 @@
+---
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+# Per-node peerASN for the BGPPeers of dt/bgp/networking/ocp-3w1t, from
+# data.node_N.peer_asn in network-values. List it after ocp-3w1t.
+
+replacements:
+  # BGP peer ASN per node
+  - source:
+      kind: ConfigMap
+      name: network-values
+      fieldPath: data.node_3.peer_asn
+    targets:
+      - select:
+          kind: BGPPeer
+          name: bgp-peer-node-3-0
+        fieldPaths:
+          - spec.peerASN
+      - select:
+          kind: BGPPeer
+          name: bgp-peer-node-3-1
+        fieldPaths:
+          - spec.peerASN
+  - source:
+      kind: ConfigMap
+      name: network-values
+      fieldPath: data.node_4.peer_asn
+    targets:
+      - select:
+          kind: BGPPeer
+          name: bgp-peer-node-4-0
+        fieldPaths:
+          - spec.peerASN
+      - select:
+          kind: BGPPeer
+          name: bgp-peer-node-4-1
+        fieldPaths:
+          - spec.peerASN
+  - source:
+      kind: ConfigMap
+      name: network-values
+      fieldPath: data.node_5.peer_asn
+    targets:
+      - select:
+          kind: BGPPeer
+          name: bgp-peer-node-5-0
+        fieldPaths:
+          - spec.peerASN
+      - select:
+          kind: BGPPeer
+          name: bgp-peer-node-5-1
+        fieldPaths:
+          - spec.peerASN
+  - source:
+      kind: ConfigMap
+      name: network-values
+      fieldPath: data.node_6.peer_asn
+    targets:
+      - select:
+          kind: BGPPeer
+          name: bgp-peer-node-6-0
+        fieldPaths:
+          - spec.peerASN

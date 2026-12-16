@@ -25,6 +25,27 @@ components:
 resources:
   - ocp_networks_octavia_netattach.yaml
 
+patches:
+  # BGP DTs advertise the MetalLB addresses through BGP only
+  # All L2Advertisements are removed
+  - target:
+      kind: L2Advertisement
+    patch: |-
+      kind: L2Advertisement
+      metadata:
+        name: .*
+      $patch: delete
+
+  # tenant IPAddressPool removed
+  - target:
+      kind: IPAddressPool
+      name: tenant
+    patch: |-
+      kind: IPAddressPool
+      metadata:
+        name: tenant
+      $patch: delete
+
 replacements:
   - source:
       kind: ConfigMap

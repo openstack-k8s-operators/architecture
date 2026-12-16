@@ -1,0 +1,50 @@
+# local-config: referenced, but not emitted by kustomize
+#
+# Rack-specific values, merged over ../../../common/networker/values.yaml
+# and ../../../common/network-config-r1/values.yaml.
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: edpm-nodeset-values
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  nodeset:
+    ansible:
+      ansibleVars:
+        edpm_network_config_os_net_config_mappings:
+          edpm-r1-networker-0:
+            nic2: 6d:fe:54:3f:8a:02  # CHANGEME
+    nodes:
+      edpm-r1-networker-0:
+        hostName: edpm-r1-networker-0
+        ansible:
+          ansibleHost: '2620:cf:cf:aaab::105'
+          ansibleVars:
+            edpm_frr_bgp_peers:
+              - "2620:cf::100:64:1:5"
+              - "2620:cf::100:65:1:5"
+        networks:
+          - defaultRoute: true
+            fixedIP: '2620:cf:cf:aaab::105'
+            name: CtlPlane
+            subnetName: subnet1
+          - name: Bgpnet0
+            subnetName: subnet1
+            fixedIP: "2620:cf::100:64:1:6"
+          - name: Bgpnet1
+            subnetName: subnet1
+            fixedIP: "2620:cf::100:65:1:6"
+          - name: Bgpnet0ipv4
+            subnetName: subnet1
+            fixedIP: "100.64.1.6"
+          - name: Bgpnet1ipv4
+            subnetName: subnet1
+            fixedIP: "100.65.1.6"
+          - name: Bgpmainnet
+            subnetName: subnet1
+            fixedIP: 99.99.1.3
+          - name: BgpmainnetV6
+            subnetName: subnet1
+            fixedIP: f00d:f00d:f00d:f00d:99:99:1:3

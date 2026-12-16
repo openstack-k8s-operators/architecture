@@ -3,7 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 components:
-  - ../../../../dt/bgp/
+  - ../../../../dt/bgp
 
 patches:
   # Override the base layer's glance apiOverrides with empty object
@@ -14,13 +14,6 @@ patches:
       - op: replace
         path: /spec/glance/apiOverrides
         value: {}
-  # with BGP, ovnController has to be disabled from OCP nodes
-  - target:
-      kind: OpenStackControlPlane
-      name: controlplane
-    patch: |-
-      - op: remove
-        path: /spec/ovn/template/ovnController
 
 resources:
   - networking/nncp/values.yaml
@@ -32,35 +25,7 @@ resources:
   - manila-share-secrets-az1.yaml
   - manila-share-secrets-az2.yaml
 
-transformers:
-  # Set namespace to OpenStack on all namespaced objects without a namespace
-  - |-
-    apiVersion: builtin
-    kind: NamespaceTransformer
-    metadata:
-      name: _ignored_
-      namespace: openstack
-    setRoleBindingSubjects: none
-    unsetOnly: true
-    fieldSpecs:
-      - path: metadata/name
-        kind: Namespace
-        create: true
-
 replacements:
-  # configure neutron customServiceConfig
-  - source:
-      kind: ConfigMap
-      name: service-values
-      fieldPath: data.neutron.customServiceConfig
-    targets:
-      - select:
-          kind: OpenStackControlPlane
-        fieldPaths:
-          - spec.neutron.template.customServiceConfig
-        options:
-          create: true
-
   # add topologyRef.name to spread all pods across zones
   - source:
       kind: ConfigMap

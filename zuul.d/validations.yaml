@@ -1,9 +1,11 @@
 - job:
     files:
     - automation/mocks/bgp-l3-xl.yaml
+    - dt/bgp
     - examples/dt/bgp-l3-xl/control-plane
     - examples/dt/bgp-l3-xl/control-plane/networking
     - examples/dt/bgp-l3-xl/control-plane/networking/nncp
+    - examples/dt/bgp-l3-xl/edpm/common
     - examples/dt/bgp-l3-xl/edpm/computes/r0
     - examples/dt/bgp-l3-xl/edpm/computes/r1
     - examples/dt/bgp-l3-xl/edpm/computes/r2
@@ -19,6 +21,7 @@
 - job:
     files:
     - automation/mocks/bgp-l3-xl-adoption.yaml
+    - dt/bgp
     - examples/dt/bgp-l3-xl/control-plane/networking
     - examples/dt/bgp-l3-xl/control-plane/networking/nncp
     - lib
@@ -29,9 +32,11 @@
 - job:
     files:
     - automation/mocks/bgp_dt01.yaml
+    - dt/bgp
     - examples/dt/bgp_dt01/control-plane
     - examples/dt/bgp_dt01/control-plane/networking
     - examples/dt/bgp_dt01/control-plane/networking/nncp
+    - examples/dt/bgp_dt01/edpm/common
     - examples/dt/bgp_dt01/edpm/computes/r0
     - examples/dt/bgp_dt01/edpm/computes/r1
     - examples/dt/bgp_dt01/edpm/computes/r2
@@ -47,9 +52,11 @@
 - job:
     files:
     - automation/mocks/bgp_dt02.yaml
+    - dt/bgp
     - examples/dt/bgp_dt02/control-plane
     - examples/dt/bgp_dt02/control-plane/networking
     - examples/dt/bgp_dt02/control-plane/networking/nncp
+    - examples/dt/bgp_dt02/edpm/common
     - examples/dt/bgp_dt02/edpm/computes/r0
     - examples/dt/bgp_dt02/edpm/computes/r1
     - examples/dt/bgp_dt02/edpm/computes/r2
@@ -65,9 +72,11 @@
 - job:
     files:
     - automation/mocks/bgp_dt04_ipv6.yaml
+    - dt/bgp
     - examples/dt/bgp_dt04_ipv6/control-plane
     - examples/dt/bgp_dt04_ipv6/control-plane/networking
     - examples/dt/bgp_dt04_ipv6/control-plane/networking/nncp
+    - examples/dt/bgp_dt04_ipv6/edpm/common
     - examples/dt/bgp_dt04_ipv6/edpm/computes/r0
     - examples/dt/bgp_dt04_ipv6/edpm/computes/r1
     - examples/dt/bgp_dt04_ipv6/edpm/computes/r2
@@ -83,9 +92,11 @@
 - job:
     files:
     - automation/mocks/bgp_dt05.yaml
+    - dt/bgp
     - examples/dt/bgp_dt05/control-plane
     - examples/dt/bgp_dt05/control-plane/networking
     - examples/dt/bgp_dt05/control-plane/networking/nncp
+    - examples/dt/bgp_dt05/edpm/common
     - examples/dt/bgp_dt05/edpm/computes/r0
     - examples/dt/bgp_dt05/edpm/computes/r1
     - examples/dt/bgp_dt05/edpm/computes/r2
@@ -145,9 +156,11 @@
 - job:
     files:
     - automation/mocks/dz-storage.yaml
+    - dt/bgp
     - examples/dt/dz-storage/control-plane
     - examples/dt/dz-storage/control-plane/networking
     - examples/dt/dz-storage/control-plane/networking/nncp
+    - examples/dt/dz-storage/edpm/common
     - examples/dt/dz-storage/edpm/computes/r0
     - examples/dt/dz-storage/edpm/computes/r1
     - examples/dt/dz-storage/edpm/computes/r2
