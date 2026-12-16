@@ -11,3 +11,15 @@ components:
 resources:
   - networking/nncp/values.yaml
   - service-values.yaml
+
+# Keep cell1 on its dedicated message bus with pre-FR5 operators.
+patches:
+  - target:
+      group: core.openstack.org
+      version: v1beta1
+      kind: OpenStackControlPlane
+      name: controlplane
+    patch: |-
+      - op: add
+        path: /spec/nova/template/cellTemplates/cell1/cellMessageBusInstance
+        value: rabbitmq-cell1
