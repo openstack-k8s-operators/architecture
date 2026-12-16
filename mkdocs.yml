@@ -40,6 +40,7 @@ nav:
   - Contributing:
       - contributing/documentation.md
       - contributing/pull-request-testing.md
+      - contributing/branches.md
       - contributing/cherry-picking.md
 markdown_extensions:
   - toc:
