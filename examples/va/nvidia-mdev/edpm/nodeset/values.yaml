@@ -127,7 +127,6 @@ data:
       - install-certs
       - ovn
       - neutron-ovn
-      - neutron-metadata
       - neutron-sriov
       - libvirt
       - nova-custom-sriov

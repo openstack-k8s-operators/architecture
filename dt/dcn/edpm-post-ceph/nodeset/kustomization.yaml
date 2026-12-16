@@ -24,7 +24,7 @@ components:
 resources:
   - ceph_secret.yaml
   - nova_ceph.yaml
-  - neutron_metadata.yaml
+  - neutron_ovn.yaml
 
 patches:
   - target:
@@ -131,11 +131,11 @@ replacements:
   - source:
       kind: ConfigMap
       name: edpm-nodeset-values-post-ceph
-      fieldPath: data.neutron-metadata.dataSources
+      fieldPath: data.neutron-ovn.dataSources
     targets:
       - select:
           kind: OpenStackDataPlaneService
-          name: neutron-metadata
+          name: neutron-ovn
         fieldPaths:
           - spec.dataSources
         options:
@@ -143,11 +143,11 @@ replacements:
   - source:
       kind: ConfigMap
       name: edpm-nodeset-values-post-ceph
-      fieldPath: data.neutron-metadata.customDataplaneService.name
+      fieldPath: data.neutron-ovn.customDataplaneService.name
     targets:
       - select:
           kind: OpenStackDataPlaneService
-          name: neutron-metadata
+          name: neutron-ovn
         fieldPaths:
           - metadata.name
         options:
