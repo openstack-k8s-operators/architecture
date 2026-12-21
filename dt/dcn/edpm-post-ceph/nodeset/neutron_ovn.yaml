@@ -2,20 +2,20 @@
 apiVersion: dataplane.openstack.org/v1beta1
 kind: OpenStackDataPlaneService
 metadata:
-  name: neutron-metadata
+  name: neutron-ovn
   namespace: openstack
 spec:
   addCertMounts: false
   caCerts: combined-ca-bundle
   containerImageFields:
-    - EdpmNeutronMetadataAgentImage
+    - EdpmNeutronOvnAgentImage
   dataSources:
     - secretRef:
-        name: neutron-ovn-metadata-agent-neutron-config
+        name: neutron-ovn-agent-neutron-config
     - secretRef:
         name: nova-cell1-metadata-neutron-config
-  edpmServiceType: neutron-metadata
-  playbook: osp.edpm.neutron_metadata
+  edpmServiceType: neutron-ovn
+  playbook: osp.edpm.neutron_ovn
   tlsCerts:
     default:
       contents:

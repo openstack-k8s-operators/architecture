@@ -211,4 +211,3 @@ data:
       - install-certs
       - ovn
       - neutron-ovn
-      - neutron-metadata

@@ -157,7 +157,6 @@ data:
       - neutron-ovn
       - nova-custom-sriov
       - neutron-sriov
-      - neutron-metadata
   nova:
     compute:
       conf: |
