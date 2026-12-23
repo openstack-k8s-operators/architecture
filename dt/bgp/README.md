@@ -21,7 +21,7 @@ and their values.
 
 | Component | Content |
 |---|---|
-| [`dt/bgp`](kustomization.yaml) | OpenStackControlPlane for BGP: heat, ovnNorthd on internalapi, no ovnController on the OCP nodes, glance/swift, octavia and neutron settings from `service-values`. |
+| [`dt/bgp`](kustomization.yaml) | OpenStackControlPlane for BGP: heat, no ovnController on the OCP nodes, glance/swift, octavia and neutron settings from `service-values`. |
 | [`control-plane/octavia-nodeselector`](control-plane/octavia-nodeselector/kustomization.yaml) | Octavia `nodeSelector`. |
 | [`control-plane/octavia-lb-mgmt-network`](control-plane/octavia-lb-mgmt-network/kustomization.yaml) | Octavia `lbMgmtNetwork` (VLAN provider network through the networkers). |
 | [`control-plane/designate`](control-plane/designate/kustomization.yaml) | Designate and its redis instance. |

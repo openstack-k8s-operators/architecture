@@ -36,15 +36,6 @@ patches:
       - op: replace
         path: /spec/heat/enabled
         value: true
-  # Connect ovnNorthd to internalapi
-  - target:
-      kind: OpenStackControlPlane
-      name: controlplane
-    patch: |-
-      - op: add
-        path: /spec/ovn/template/ovnNorthd
-        value:
-          networkAttachment: internalapi
   # With BGP, ovnController has to be disabled from OCP nodes
   - target:
       kind: OpenStackControlPlane
