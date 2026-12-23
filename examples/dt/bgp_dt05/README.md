@@ -135,6 +135,13 @@ network).
    connections are achieved using the BGP protocol.
 6. Tests are executed from the OCP worker to verify external connectivity.
 
+## Repository layout
+
+Everything you are expected to edit for this DT (the `*values.yaml` files)
+lives in this directory. The kustomize logic shared by all the BGP DTs lives
+in [dt/bgp](../../../dt/bgp/README.md), which describes the Components this
+DT uses and how the EDPM values are layered.
+
 ## Stages
 
 All stages must be executed in the order listed below. Everything is required
@@ -142,7 +149,7 @@ unless otherwise indicated.
 
 1. [Configure taints on the OCP worker](../bgp_dt01/configure-taints.md)
 2. [Disable RP filters on OCP nodes](../bgp_dt01/disable-rp-filters.md)
-3. [Install the OpenStack K8S operators and their dependencies](../../../common/)
+3. [Install the OpenStack K8S operators and their dependencies](../../common/)
 4. [Apply metallb customization required to run a speaker pod on the OCP tester node](metallb/)
 5. [Configuring networking and deploy the OpenStack control plane](control-plane.md)
 6. [Create BGPConfiguration after controlplane is deployed](../bgp_dt01/bgp-configuration.md)

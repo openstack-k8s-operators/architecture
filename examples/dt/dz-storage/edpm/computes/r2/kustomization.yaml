@@ -8,7 +8,7 @@ components:
   ## https://github.com/kubernetes-sigs/kustomize/blob/master/examples/remoteBuild.md
 
 resources:
-  - values.yaml
+  - values
   - nova-extra-config-az2.yaml
   - nova-custom-az2.yaml
   - neutron-ovn-az2.yaml

@@ -104,6 +104,13 @@ network).
    connections are achieved using the BGP protocol.
 6. Tests are executed from the OCP worker to verify external connectivity.
 
+## Repository layout
+
+Everything you are expected to edit for this DT (the `*values.yaml` files)
+lives in this directory. The kustomize logic shared by all the BGP DTs lives
+in [dt/bgp](../../../dt/bgp/README.md), which describes the Components this
+DT uses and how the EDPM values are layered.
+
 ## Stages
 
 All stages must be executed in the order listed below. Everything is required unless otherwise indicated.
